@@ -164,12 +164,37 @@ Voici un exemple de configuration:
 A la fin, appliquer le Rule Set ID sur l'IP group que vous désirez analyser (ex opérateur)
 
 ## Import du dial plan (optionel)
+Cette configuration est nécessaire si vous désirez bloquer les appelants identifiés dans le dial plan
+
+Naviguer dans le menu *SETUP->SIGNALING & MEDIA*, puis dans la section *SIP DEFINITIONS->Dial Plan*
+
+[[/Images/13.png|Configuration du SBC]]
+
+Ajouter un nouvel élément et renseigner les valeurs ci dessous:
+- Section General->Name: Le nom du dialplan configuré dans AC_Shield (DialPlanName)
+- Section General->Prefix Case Sensitivity: Enable
+
+Une fois le nouvel élément sélectionné, cliquer le lien *Action->Import*
+
+Choisir le fichier csv généré par AC_Shield et valider.
 
 ## Configuration d'un règle de routage pour bloquer les appels (optionel)
 Vous pouvez maintenant créer une règle de routage en fonction du source tag (qui est positionné par le dial plan ou la call setup rule)
 
+Naviguer dans le menu *SETUP->SIGNALING & MEDIA*, puis dans la section *SBC->Routing->IP-to-IP Routing*
 
+[[/Images/11.png|Configuration du SBC]]
 
+Insérer un nouvel élément en haut de liste, et renseigner les valeurs ci dessous (laisser les autres valeurs par défaut):
+- Section General->Name: Terminate black list
+- Section Match->Source IP Group: Any
+- Section Match->Source Tag: BlackList
+- Section Action->Destination Type: Internal
+- Section Action->Internal Action Tag: Reply(Response='404')
+
+Voici un exemple de configuration:
+
+[[/Images/12.png|Configuration du SBC]]
 
 
 # Troubleshooting
