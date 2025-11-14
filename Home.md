@@ -69,6 +69,48 @@ Les paramètres ci dessous sont disponibles:
 
 > Toutes les *RulesCheckIntervalSeconds* secondes, AC_Shield compte le nombre d'appels réalisés durant les *CDRHistoryPeriodSeconds* dernières secondes. Si le nombre d'appel dépasse *MaxCallsThreshold*, l'appelant sera bloqué durant *BlackListDurationSeconds*
 
+# Configuration du SBC
+## Configuration de l'envoi des CDR
+Cette configuration est nécessaire pour n'envoyer que les informations pertinentes au serveur AC_Shield. Pour éviter toute surcharge, il ne faut pas rediriger tous les syslogs vers le serveur AC_Shield.
+
+Naviguer dans le menu *Troubleshooting*, puis dans la section *CALL DETAIL RECORD->Call Detail Record Settings*
+
+[[/Images/2.png|Configuration du SBC]]
+
+Appliquer la configuration ci dessous
+
+[[/Images/3.png|Configuration du SBC]]
+
+>NB: Vous pouvez utiliser (en option) le champ *CDR Syslog Server IP Address* pour recevoir les CDR dans le syslog viewer
+
+Naviguer dans le menu *Troubleshooting*, puis dans la section *LOGGING->Syslog Servers*
+
+[[/Images/4.png|Configuration du SBC]]
+
+Ajouter un nouvel élément et renseigner les valeurs ci dessous:
+- Address: L'adresse IP du serveur AC_Shield
+- Kafka Topic: *Vide*
+- Kafka Connection String: *Vide*
+- Port: Le port utilisé dans la configuration AC_Shield (CDRPort)
+- Protocol: UDP
+- Interface: L'interface utilisée pour envoyer les CDR (en général l'interface Admin)
+- Information Type: CDR
+- Severity Level: Notice
+- Mode: Enable
+
+Voici un exemple de configuration:
+
+[[/Images/5.png|Configuration du SBC]]
+
+
+## Configuration du Web Server (optionel)
+
+## Configuration d'une Call Setup Rule (optionel)
+
+## Import du dial plan (optionel)
+
+## Configuration d'un règle de routage pour bloquer les appels (optionel)
+
 # Troubleshooting
 
 En cas d'incident, il faut collecter les fichiers ci dessous:
@@ -79,3 +121,5 @@ En cas d'incident, il faut collecter les fichiers ci dessous:
 ___
  Si AC_Shield est lancé avec différents comptes utilisateurs (ex en mode console et/ou en mode service), les fichiers présents dans *ProgramData* ne seront pas accessibles en écriture par chaque utilisateur (notemment les logs). Cela peut conduire à un plantage du service. Pour éviter cela, il faut attribuer les droits en lecture/écriture au dossier et fichiers présents dans *C:\ProgramData\AC_Shield\\* à tous les utilisateurs succeptibles d'executer le programme.
 
+**FAQ**
+- AC_Shield ne reçoit pas les CDR: Vérifier la bonne réception des CDR à l'aide de wireshark sur le port configuré. A défault, vérifier la configuration SBC et l'ouverture des flux
