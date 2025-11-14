@@ -35,7 +35,7 @@ Ouvrir une commande ms-dos en mode administrateur. Lancer la commande ci dessous
 
 Ouvrir les services Windows et paramétrer le service *AC_Shield Service* en démarrage automatique
 
-[[/images/1.png|Configuration du service]]
+[[/Images/1.png|Configuration du service]]
 
 # Configuration AC_Shield
 
