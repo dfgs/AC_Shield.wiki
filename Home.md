@@ -91,7 +91,7 @@ Ajouter un nouvel élément et renseigner les valeurs ci dessous:
 - Address: L'adresse IP du serveur AC_Shield
 - Kafka Topic: *Vide*
 - Kafka Connection String: *Vide*
-- Port: Le port utilisé dans la configuration AC_Shield (CDRPort)
+- Port: Le port utilisé dans la configuration AC_Shield (CDRPort). Par défaut c'est le port 515.
 - Protocol: UDP
 - Interface: L'interface utilisée pour envoyer les CDR (en général l'interface Admin)
 - Information Type: CDR
