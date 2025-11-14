@@ -91,7 +91,7 @@ Ajouter un nouvel élément et renseigner les valeurs ci dessous:
 - Address: L'adresse IP du serveur AC_Shield
 - Kafka Topic: *Vide*
 - Kafka Connection String: *Vide*
-- Port: Le port utilisé dans la configuration AC_Shield (CDRPort). Par défaut c'est le port 515.
+- Port: Le port utilisé dans la configuration AC_Shield (CDRPort). Par défaut c'est le port 515
 - Protocol: UDP
 - Interface: L'interface utilisée pour envoyer les CDR (en général l'interface Admin)
 - Information Type: CDR
@@ -102,8 +102,41 @@ Voici un exemple de configuration:
 
 [[/Images/5.png|Configuration du SBC]]
 
-
 ## Configuration du Web Server (optionel)
+Cette configuration est nécessaire si vous désirez bloquer les appelants identifiés par des appels REST vers AC_Shield (call setup rule)
+
+Naviguer dans le menu *SETUP->IP NETWORK*, puis dans la section *WEB SERVICES->Remote Web Services*
+
+[[/Images/6.png|Configuration du SBC]]
+
+Ajouter un nouvel élément et renseigner les valeurs ci dessous:
+- Section General->Name: AC_Shield
+- Section General->Type: General
+- Section General->Path: GetCallerStatus
+- Section General->Number of Connections: 1
+- Section Security: *Laisser par défaut*
+- Section Authentication: *Laisser par défaut*
+- Section Timeouts: *Laisser par défaut*
+- Section Policy->Login Needed: Disable
+- Section Policy->autres paramètres: *Laisser par défaut*
+
+Voici un exemple de configuration:
+
+[[/Images/7.png|Configuration du SBC]]
+
+Dans l'élement nouvellement crée, cliquer sur *HTTP Remote Hosts*
+
+Ajouter un nouvel élément et renseigner les valeurs ci dessous:
+- Section General->Name: AC_Shield
+- Section Transport->Address: L'adresse IP du serveur AC_Shield
+- Section Transport->Port: Le port uutilisé dans la configuration AC_Shield (RESTPort). Par défaut c'est le port 8080
+- Section Transport->Interface: L'interface utilisée pour se connecter au service REST (en général l'interface Admin)
+- Section Transport->Transport Type: HTTP
+- Section Grouping: *Laisser par défaut*
+
+Voici un exemple de configuration:
+
+[[/Images/8.png|Configuration du SBC]]
 
 ## Configuration d'une Call Setup Rule (optionel)
 
