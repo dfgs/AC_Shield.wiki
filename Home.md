@@ -15,7 +15,7 @@ AC_Shield propose les fonctionalités ci dessous:
 
 Pour utiliser AC_Shield il faut les pérequis ci dessous:
 - Une machine sous windows (11 pro ou supérieur, windows 2019 server ou supérieur)
-- 1 GB d'espace libre
+- 1 GB d'espace disque libre
 - 8 GB de RAM
 - .net 8.0
 - Un compte admin local pour l'installation
@@ -129,7 +129,7 @@ Dans l'élement nouvellement crée, cliquer sur *HTTP Remote Hosts*
 Ajouter un nouvel élément et renseigner les valeurs ci dessous:
 - Section General->Name: AC_Shield
 - Section Transport->Address: L'adresse IP du serveur AC_Shield
-- Section Transport->Port: Le port uutilisé dans la configuration AC_Shield (RESTPort). Par défaut c'est le port 8080
+- Section Transport->Port: Le port utilisé dans la configuration AC_Shield (RESTPort). Par défaut c'est le port 8080
 - Section Transport->Interface: L'interface utilisée pour se connecter au service REST (en général l'interface Admin)
 - Section Transport->Transport Type: HTTP
 - Section Grouping: *Laisser par défaut*
@@ -139,10 +139,38 @@ Voici un exemple de configuration:
 [[/Images/8.png|Configuration du SBC]]
 
 ## Configuration d'une Call Setup Rule (optionel)
+Cette configuration est nécessaire si vous désirez bloquer les appelants identifiés par des appels REST vers AC_Shield. Il faut avoir au préalable configuré le Web Server dans le SBC
+
+Naviguer dans le menu *SETUP->SIGNALING & MEDIA*, puis dans la section *SIP DEFINITIONS->Call Setup Rules*
+
+[[/Images/9.png|Configuration du SBC]]
+
+Ajouter un nouvel élément et renseigner les valeurs ci dessous:
+- Section General->Name: *Laisser vide*
+- Section General->Rule Set ID: Choisir un ID disponible
+- Section General->Request Type: HTTP GET
+- Section General->Request Target: AC_Shield
+- Section General->Request Key: param.call.src.user
+- Section General->Attributes to Get: *Laisser vide*
+- Section General->Row Role: Use Current Condition
+- Section Action->Action Subject: SrcTags
+- Section Action->Action Type: Add
+- Section Action->Action Value: 'BlackList'
+
+Voici un exemple de configuration:
+
+[[/Images/10.png|Configuration du SBC]]
+
+A la fin, appliquer le Rule Set ID sur l'IP group que vous désirez analyser (ex opérateur)
 
 ## Import du dial plan (optionel)
 
 ## Configuration d'un règle de routage pour bloquer les appels (optionel)
+Vous pouvez maintenant créer une règle de routage en fonction du source tag (qui est positionné par le dial plan ou la call setup rule)
+
+
+
+
 
 # Troubleshooting
 
