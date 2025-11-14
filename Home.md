@@ -73,9 +73,9 @@ Les paramètres ci dessous sont disponibles:
 
 En cas d'incident, il faut collecter les fichiers ci dessous:
 - Les fichiers présents dans le dossier *C:\ProgramData\AC_Shield* (.log et .db)
-- Le fichier *AC_Shield.Service.dll.config* présent dans le dossier *C:\Programmes\AC_Shield\*
+- Le fichier *AC_Shield.Service.dll.config* présent dans le dossier *C:\Programmes\AC_Shield\\*
 
 **Problèmes connus:**
 ___
- Si AC_Shield est lancé avec différents comptes utilisateurs (ex en mode console et/ou en mode service), les fichiers présents dans *ProgramData* ne seront pas accessibles en écriture par chaque utilisateur (notemment les logs). Cela peut conduire à un plantage du service. Pour éviter cela, il faut attribuer les droits en lecture/écriture au dossier et fichiers présents dans *C:\ProgramData\AC_Shield\* à tous les utilisateurs succeptibles d'executer le programme.
+ Si AC_Shield est lancé avec différents comptes utilisateurs (ex en mode console et/ou en mode service), les fichiers présents dans *ProgramData* ne seront pas accessibles en écriture par chaque utilisateur (notemment les logs). Cela peut conduire à un plantage du service. Pour éviter cela, il faut attribuer les droits en lecture/écriture au dossier et fichiers présents dans *C:\ProgramData\AC_Shield\\* à tous les utilisateurs succeptibles d'executer le programme.
 
