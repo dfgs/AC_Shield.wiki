@@ -7,9 +7,11 @@ AC_Shield propose les fonctionalités ci dessous:
 1.	Réception des CDR du SBC et maintien d’une table interne des numéros appelants à bloquer (avec un délai configurable de déblocage automatique)
 2.	Génération périodique d’un fichier csv contenant les numéros bloqués, que l’on peut importer dans un dial plan
 3.	Envoi d’un rapport email (une fois par jour) avec la liste des numéros bloqués
-4.	Exposition d’une API REST qui permet au SBC de demander si le numéro est bloqué. Via une call setup rule, le SBC peut alors rejeter l’appel. 
+4. Exposition d’une API REST qui permet au SBC de demander si le numéro est bloqué. Via une call setup rule, le SBC peut alors rejeter l’appel. 
+5. Redondance applicative
 
 >NB : Si AC_Shield est indisponible, cela ne bloque pas les traitements d’appel par le SBC.
+
 
 # Prérequis
 
@@ -43,6 +45,8 @@ Pour configurer le service, il faut éditer le fichier *AC_Shield.Service.dll.co
 >NB: Il faut relancer le service pour que les modifications soient prises en compte
 
 Les paramètres ci dessous sont disponibles:
+- LogPath: L'emplacement des fichiers log. Ne pas modifier
+- DatabasePath: L'emplacement de la base de données. Ne pas modifier
 - CDRPort (515 par défaut): Défini le port utilisé pour recevoir les CDR
 - RESTPort (8080 par défaut): Défini le port utilisé par les services REST
 - IPGroup: Défini  l'IP group à analyser
@@ -102,6 +106,8 @@ Voici un exemple de configuration:
 
 [[/Images/5.png|Configuration du SBC]]
 
+> Répéter l'opération pour le second serveur en cas de redondance
+
 ## Configuration du Web Server (optionel)
 Cette configuration est nécessaire si vous désirez bloquer les appelants identifiés par des appels REST vers AC_Shield (call setup rule)
 
@@ -112,7 +118,7 @@ Naviguer dans le menu *SETUP->IP NETWORK*, puis dans la section *WEB SERVICES->R
 Ajouter un nouvel élément et renseigner les valeurs ci dessous:
 - Section General->Name: AC_Shield
 - Section General->Type: General
-- Section General->Path: GetCallerStatus
+- Section General->Path: CallerPermission
 - Section General->Number of Connections: 1
 - Section Security: *Laisser par défaut*
 - Section Authentication: *Laisser par défaut*
@@ -137,6 +143,8 @@ Ajouter un nouvel élément et renseigner les valeurs ci dessous:
 Voici un exemple de configuration:
 
 [[/Images/8.png|Configuration du SBC]]
+
+> Répéter l'opération (remote host) pour le second serveur en cas de redondance
 
 ## Configuration d'une Call Setup Rule (optionel)
 Cette configuration est nécessaire si vous désirez bloquer les appelants identifiés par des appels REST vers AC_Shield. Il faut avoir au préalable configuré le Web Server dans le SBC
