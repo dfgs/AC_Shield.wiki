@@ -207,6 +207,31 @@ Voici un exemple de configuration:
 
 # Troubleshooting
 
+**Tests manuels**
+
+Les services REST peuvent être testés manuellement depuis un navigateur:
+
+Pour vérifier manuellement l'état de blocage d'un numéro (ex 1001)
+
+http://localhost:8080/CallerPermission/1001
+
+La page doit affichier soit allow soit block
+
+Pour vérifier manuellement les 10 premiers CDR présents en base
+
+http://localhost:8080/CDR/First/10
+
+Pour vérifier manuellement les 10 derniers CDR présents en base
+
+http://localhost:8080/CDR/Last/10
+
+Pour vérifier manuellement les statistiques par appelant
+
+http://localhost:8080/CallerReport
+
+
+**Ouverture de ticket**
+
 En cas d'incident, il faut collecter les fichiers ci dessous:
 - Les fichiers présents dans le dossier *C:\ProgramData\AC_Shield* (.log et .db)
 - Le fichier *AC_Shield.Service.dll.config* présent dans le dossier *C:\Programmes\AC_Shield\\*
