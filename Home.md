@@ -12,6 +12,10 @@ AC_Shield propose les fonctionalités ci dessous:
 
 >NB : Si AC_Shield est indisponible, cela ne bloque pas les traitements d’appel par le SBC.
 
+**Limitations**
+
+La version actuelle ne permet pas de synchroniser les bases entres les deux serveurs AC_Shield (redondance).
+Si l'un des serveur est down pendant une longue période, l'état des numéros bloqué peut différencier de l'autre serveur. Les états des deux machines se resynchronise naturellement au fil du temps.
 
 # Prérequis
 
