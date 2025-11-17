@@ -61,13 +61,13 @@ Les paramètres ci dessous sont disponibles:
 - CDRHistoryPeriodSeconds: La période (en secondes) prise en compte dans le calcul des statistiques des appelants
 - MaxCallsThreshold: Le seuil d'appels au delà duquel l'appelant sera bloqué
 - BlackListDurationSeconds: La durée (en secondes) de blocage d'un appelant
-- DialPlanGenerateIntervalSeconds: La période (en secondes) de génération du fichiers dialplan. Attention, les fichiers générés ne sont pas purgés automatiquement
+- DialPlanGenerateIntervalSeconds: La période (en secondes) de génération du fichiers dialplan. Attention, les fichiers générés ne sont pas purgés automatiquement (pour désactiver la génération, positionner la valeur -1)
 - DialPlanName: Le nom du dialplan à utiliser dans l'export
 - BlackListTag: Le tag à utiliser dans l'export du dialplan
 - LogRotationIntervalSeconds: La période (en secondes) de rotation des fichiers de log
 - LogFileRetention: Le nombre de fichiers de à conserver
 - ReportGenerationTime: L'heure d'envoi du rapport email
-- SMTPServer: L'adresse du serveur SMTP pour l'envoi du rapport mail
+- SMTPServer: L'adresse du serveur SMTP pour l'envoi du rapport mail (pour désactiver les rapports, laisser une valeur vide "")
 - SMTPLogin: Le compte à utiliser sur le serveur SMTP. Si aucun compte n'est nécessaire, laisser une valeur vide ""
 - SMTPPassword: Le mot de passe à utiliser sur le serveur SMTP. Si aucun mot de passe n'est nécessaire, laisser une valeur vide ""
 - ReportFrom: Indique l'expéditeur du rapport mail
