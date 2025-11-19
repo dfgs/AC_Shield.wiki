@@ -34,7 +34,7 @@ Il est nécessaire d'ouvrir les flux réseau ci dessous:
 
 # Installation
 
-Copier les fichiers binaires dans le dossier *C:\Programmes\AC_Shield*
+Copier les fichiers binaires dans le dossier *C:\Programmes\AC_Shield*.
 Ouvrir une commande ms-dos en mode administrateur. Lancer la commande ci dessous pour créer le service windows:
 
 >sc.exe create "AC_Shield Service" binpath= "C:\Programmes\AC_Shield\AC_Shield.Service.exe"
@@ -45,7 +45,7 @@ Ouvrir les services Windows et paramétrer le service *AC_Shield Service* en dé
 
 # Configuration AC_Shield
 
-Pour configurer le service, il faut éditer le fichier *AC_Shield.Service.dll.config* présent dans le dossier *C:\Programmes\AC_Shield\*
+Pour configurer le service, il faut éditer le fichier *AC_Shield.Service.dll.config* présent dans le dossier *C:\Programmes\AC_Shield\\*
 >NB: Il faut relancer le service pour que les modifications soient prises en compte
 
 Les paramètres ci dessous sont disponibles:
