@@ -75,7 +75,7 @@ Les paramètres ci dessous sont disponibles:
 - ReportSubject: Indique le sujet du rapport mail
 
 
-> Toutes les *RulesCheckIntervalSeconds* secondes, AC_Shield compte le nombre d'appels réalisés durant les *CDRHistoryPeriodSeconds* dernières secondes. Si le nombre d'appel dépasse *MaxCallsThreshold*, l'appelant sera bloqué durant *BlackListDurationSeconds*
+> Toutes les *RulesCheckIntervalSeconds* secondes, AC_Shield compte le nombre d'appels réalisés durant les *CDRHistoryPeriodSeconds* dernières secondes. Si le nombre d'appel dépasse *MaxCallsThreshold*, l'appelant sera bloqué durant au minimum *BlackListDurationSeconds*. /!\ En fonction de la configuration et des appels, la période de blocage peut être allongée de *CDRHistoryPeriodSeconds*.
 
 # Configuration du SBC
 ## Configuration de l'envoi des CDR
