@@ -29,7 +29,7 @@ Pour utiliser AC_Shield il faut les pérequis ci dessous:
 Il est nécessaire d'ouvrir les flux réseau ci dessous:
 - Source: IP du SBC
 - Destination: IP de la machine AC_Shield
-- Port: 514 UDP (réception des CDR/configurable)
+- Port: 515 UDP (réception des CDR/configurable)
 - Port: 8080 TCP (Web service/configurable)
 
 # Installation
